@@ -1,0 +1,14 @@
+[package]
+name = "tl-net-verify"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tl_finality = { path = "../crates/tl_finality" }
+tl_verify_authn = { workspace = true, features = ["public"] }
+tl_verify_public = { path = "../crates/tl_verify_public", features = ["public"] }
+tl_receipts = { path = "../crates/tl_receipts" }
+tl_cohort_sig = { path = "../crates/tl_cohort_sig" }
+ml-dsa = "=0.1.3"
+sha2 = "=0.10.9"

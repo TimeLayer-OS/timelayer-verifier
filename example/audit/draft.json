@@ -1,0 +1,82 @@
+{
+  "format": "tl-agent/local-draft-1",
+  "execution": "STOP",
+  "manifest": {
+    "topology_id": "sample_report",
+    "actions": [
+      "read_sample",
+      "summarize",
+      "flag_gap",
+      "review"
+    ],
+    "receipt_count": 0,
+    "agent_can_write": false,
+    "agent_can_issue_receipts": false,
+    "no_receipt_no_action": true
+  },
+  "topology": {
+    "topology_id": "sample_report",
+    "entry_action": "read_sample",
+    "nodes": [
+      {
+        "action_id": "read_sample",
+        "label": "Read the sample totals"
+      },
+      {
+        "action_id": "summarize",
+        "label": "Draft a summary"
+      },
+      {
+        "action_id": "flag_gap",
+        "label": "Describe missing totals"
+      },
+      {
+        "action_id": "review",
+        "label": "Request human review"
+      }
+    ],
+    "edges": [
+      {
+        "from": "read_sample",
+        "to": "summarize",
+        "condition": "manual_review"
+      },
+      {
+        "from": "read_sample",
+        "to": "flag_gap",
+        "condition": "manual_review"
+      },
+      {
+        "from": "summarize",
+        "to": "review",
+        "condition": "manual_review"
+      },
+      {
+        "from": "flag_gap",
+        "to": "review",
+        "condition": "manual_review"
+      }
+    ]
+  },
+  "agent_policy": {
+    "agent_can_issue_receipts": false,
+    "agent_can_modify_receipts": false,
+    "agent_can_modify_topology": false,
+    "agent_can_request_next_receipt": false,
+    "agent_can_execute_without_receipt": false,
+    "agent_must_stop_on_missing_context": true,
+    "agent_must_report_invalid_receipt": true,
+    "text_is_not_proof": true
+  },
+  "stop_policy": {
+    "stop_on_missing_receipt": true,
+    "stop_on_invalid_receipt": true,
+    "stop_on_invalid_tlsig": true,
+    "stop_on_scope_mismatch": true,
+    "stop_on_context_uncertainty": true,
+    "stop_on_topology_conflict": true,
+    "stop_on_revoked_receipt": true,
+    "stop_on_expired_receipt": true,
+    "require_user_review_after_stop": true
+  }
+}
