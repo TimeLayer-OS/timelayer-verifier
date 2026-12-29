@@ -9,6 +9,8 @@
 3. Scegli **Salva per l’uso offline**. Apri il file HTML salvato in un browser che supporti JavaScript, WebAssembly e ZIP. Puoi anche scaricare [web/verify.html](web/verify.html) da questo repository e scegliere IT.
 4. Seleziona lo ZIP di una ricevuta o di un intero incarico e scegli **Verifica**. Per confrontare un documento originale separato, seleziona anche quel file. Se il file non è stato controllato, la corrispondenza resta da verificare. I file rimangono sul dispositivo.
 
+Su Android apri **File → Download → TimeLayer-Verify.html** e scegli Chrome. Lo ZIP di esempio e il file originale sono inclusi nella pagina salvata. Se il browser chiede di usare la fotocamera, puoi rifiutare e scegliere il file scaricato. Su iPhone avvia l’esempio in Safari prima di disconnetterti e lascia aperta la scheda. L’anteprima nell’app File potrebbe non eseguire il verificatore.
+
 Per aggiornare la copia offline, salva di nuovo la pagina. Lo strumento Rust verifica le singole risposte della rete. Per lo ZIP di un intero incarico usa il verificatore HTML.
 
 ## Riga di comando Rust

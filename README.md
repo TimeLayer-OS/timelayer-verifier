@@ -9,6 +9,8 @@
 3. Choose **Save for offline use**. Open the saved HTML in a browser with JavaScript, WebAssembly and ZIP support. You can also download [web/verify.html](web/verify.html) from this repository and select EN.
 4. To check your own receipt or task ZIP, select it and choose **Verify**. To compare a separate original, select that file too. An unchecked file has no confirmed match. The files stay on your device.
 
+On Android, open **Files → Downloads → TimeLayer-Verify.html** and choose Chrome. The saved page includes the sample ZIP and original. If the file picker offers a camera, you can decline camera access and choose the downloaded file. On iPhone, run the example in Safari before going offline and keep the tab open. A static preview in Files may not run the verifier.
+
 For an updated offline copy, save the page again. The Rust tool below checks individual network responses. Use the HTML verifier for combined task ZIPs.
 
 ## Rust command line
