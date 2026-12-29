@@ -1,12 +1,23 @@
 # TimeLayer Verifier
 
-[По-русски](README.ru.md)
+[Italiano](README.it.md) · [Русский](README.ru.md)
+
+## Check a ZIP in a browser
+
+1. [Open the example](https://timelayer-os.com/downloads/verify.html?lang=en#example) and select **Verify example**. The signatures should verify and the file should match.
+2. Select **Add a newline and compare**. This changes a copy in memory by one byte (LF). The comparison should fail even though the receipt signatures remain valid.
+3. Choose **Save for offline use**. Open the saved HTML in a browser with JavaScript, WebAssembly and ZIP support. You can also download [web/verify.html](web/verify.html) from this repository and select EN.
+4. To check your own receipt or task ZIP, select it and choose **Verify**. To compare a separate original, select that file too. An unchecked file has no confirmed match. The files stay on your device.
+
+For an updated offline copy, save the page again. The Rust tool below checks individual network responses. Use the HTML verifier for combined task ZIPs.
+
+## Rust command line
 
 `tl-net-verify` checks a saved receipt against the exact bytes of an action and the trust data you supply. Verification runs offline.
 
 The sample expected.bin binds the SHA-256 digests of the four [audit files](example/audit). The sample receiver saved one report. After a lost reply, a lookup by the original request ID returned APPLIED. Compare request_id, sha256 and the file digests. The signatures authenticate the record bytes. Establishing the outcome itself requires an independent receiver record.
 
-## Check the example
+### Check the example
 
 With Rust and Cargo installed, run these commands from the repository root. An offline build requires all locked dependencies in the local Cargo cache.
 
@@ -19,7 +30,7 @@ The script uses `--wire` to check `example/receipt/response.txt` against `expect
 
 Three local processes produced this synthetic example. The files in `example/trust/` are for this demonstration only. The example establishes no independence between operators.
 
-## Check your own receipt
+### Check your own receipt
 
 Obtain the network ID and both pins through an independent trusted channel. Never take them from the receipt package. Each is a 64-character hexadecimal value. Supply the original action bytes and the unmodified single-line response as files.
 
